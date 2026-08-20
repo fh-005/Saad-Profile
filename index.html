@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saad — Student File</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f2f1ea;
+    --paper-2:#e9e7dc;
+    --ink:#16211c;
+    --ink-soft:#4d5850;
+    --forest:#1d4030;
+    --forest-deep:#122a20;
+    --cross:#b3382c;
+    --line:#c9c4b3;
+    --gold:#a98544;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--forest);color:var(--paper);}
+
+  a{color:inherit;}
+
+  .file-shell{
+    max-width:920px;
+    margin:0 auto;
+    position:relative;
+    padding:0 28px 80px;
+  }
+
+  /* ---- side tab signature element ---- */
+  .side-tab{
+    position:fixed;
+    top:0;
+    right:0;
+    height:100vh;
+    width:34px;
+    background:var(--forest);
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+    padding-bottom:36px;
+    z-index:50;
+  }
+  .side-tab span{
+    writing-mode:vertical-rl;
+    transform:rotate(180deg);
+    font-family:'IBM Plex Mono',monospace;
+    letter-spacing:.28em;
+    font-size:11px;
+    color:#e7dfc6;
+    text-transform:uppercase;
+  }
+
+  /* ---- header / masthead ---- */
+  .masthead{
+    padding:38px 0 22px;
+    border-bottom:2px solid var(--ink);
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .masthead .label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  .file-no{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:.1em;
+    color:var(--ink-soft);
+    text-align:right;
+  }
+
+  /* ---- hero ---- */
+  .hero{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:36px;
+    padding:44px 0 20px;
+    align-items:start;
+  }
+  @media (max-width:720px){ .hero{grid-template-columns:1fr;} }
+
+  .hero-name{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:clamp(48px,8vw,84px);
+    line-height:.94;
+    margin:0 0 10px;
+    letter-spacing:-.01em;
+  }
+  .hero-sub{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    color:var(--ink-soft);
+    letter-spacing:.03em;
+    margin-bottom:26px;
+  }
+
+  .target-stamp{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    border:2px solid var(--cross);
+    color:var(--cross);
+    padding:9px 16px;
+    border-radius:3px;
+    transform:rotate(-2.5deg);
+    font-family:'IBM Plex Mono',monospace;
+    font-weight:600;
+    letter-spacing:.14em;
+    font-size:13px;
+    text-transform:uppercase;
+    position:relative;
+  }
+  .target-stamp::before{
+    content:"+";
+    font-size:16px;
+    font-weight:700;
+  }
+
+  .photo-stack{
+    position:relative;
+    height:340px;
+  }
+  .photo-stack img{
+    position:absolute;
+    width:230px;
+    height:290px;
+    object-fit:cover;
+    border:6px solid var(--paper);
+    box-shadow:0 10px 24px rgba(18,42,32,.22);
+    background:var(--paper-2);
+  }
+  .photo-stack img.p1{
+    left:0; top:0;
+    transform:rotate(-4deg);
+    z-index:2;
+  }
+  .photo-stack img.p2{
+    right:0; top:36px;
+    transform:rotate(3.5deg);
+    z-index:1;
+  }
+  .photo-tag{
+    position:absolute;
+    bottom:-6px;
+    left:14px;
+    background:var(--forest);
+    color:var(--paper);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    padding:5px 10px;
+    z-index:3;
+  }
+
+  /* ---- section heading pattern ---- */
+  .section{
+    padding:44px 0;
+    border-top:1px solid var(--line);
+  }
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    margin-bottom:24px;
+  }
+  .section-head .tag{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    color:var(--forest);
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    border:1px solid var(--forest);
+    padding:3px 8px;
+  }
+  .section-head h2{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:26px;
+    margin:0;
+  }
+
+  /* ---- results as lab-report rows ---- */
+  .results{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  @media (max-width:560px){ .results{grid-template-columns:1fr;} }
+  .result-cell{
+    background:var(--paper);
+    padding:22px 24px;
+  }
+  .result-cell .exam{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:.14em;
+    color:var(--ink-soft);
+    text-transform:uppercase;
+    margin-bottom:8px;
+  }
+  .result-cell .grade{
+    font-family:'Fraunces',serif;
+    font-size:44px;
+    font-weight:600;
+    color:var(--forest-deep);
+    line-height:1;
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  .result-cell .grade small{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    color:var(--gold);
+    font-weight:600;
+  }
+
+  /* ---- education timeline ---- */
+  .edu-row{
+    display:grid;
+    grid-template-columns:120px 1fr;
+    gap:18px;
+    padding:16px 0;
+    border-bottom:1px dashed var(--line);
+  }
+  .edu-row:last-child{border-bottom:none;}
+  .edu-row .stage{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--cross);
+    padding-top:3px;
+  }
+  .edu-row .school{
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:16px;
+    margin-bottom:4px;
+  }
+  .edu-row .school a{
+    text-decoration:none;
+    border-bottom:1px solid var(--forest);
+  }
+
+  /* ---- video ---- */
+  .video-frame{
+    position:relative;
+    width:100%;
+    padding-top:56.25%;
+    border:1px solid var(--ink);
+    background:#000;
+  }
+  .video-frame iframe{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+  }
+  .video-caption{
+    margin-top:12px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    color:var(--ink-soft);
+  }
+  .video-caption a{
+    color:var(--forest);
+    text-decoration:none;
+    border-bottom:1px solid var(--forest);
+  }
+
+  /* ---- contact directory ---- */
+  .directory{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  @media (max-width:560px){ .directory{grid-template-columns:1fr;} }
+  .dir-item{
+    background:var(--paper);
+    padding:18px 22px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    text-decoration:none;
+    color:var(--ink);
+    transition:background .15s ease;
+  }
+  .dir-item:hover{background:var(--paper-2);}
+  .dir-item .plat{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  .dir-item .handle{
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:14px;
+    text-align:right;
+    word-break:break-word;
+  }
+  .dir-item .arrow{
+    font-family:'IBM Plex Mono',monospace;
+    color:var(--forest);
+    flex-shrink:0;
+  }
+
+  /* ---- footer ---- */
+  .foot{
+    padding:30px 0 10px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    color:var(--ink-soft);
+    letter-spacing:.08em;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<div class="side-tab"><span>Student File · Aspirant Track</span></div>
+
+<div class="file-shell">
+
+  <header class="masthead">
+    <div class="label">Student Introduction — Personal File</div>
+    <div class="file-no">FILE&nbsp;NO. 2026‑MED‑01<br>ISSUED&nbsp;2026</div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1 class="hero-name">Saad</h1>
+      <div class="hero-sub">HSC Candidate · Duaripara Government College</div>
+      <div class="target-stamp">Target: Medical</div>
+    </div>
+
+    <div class="photo-stack">
+      <img class="p1" src="https://res.cloudinary.com/din7plinc/image/upload/v1787241251/605607318_1402304304852760_8229221562341215217_n_wnutg2.jpg" alt="Photo of Saad, first portrait">
+      <img class="p2" src="https://res.cloudinary.com/din7plinc/image/upload/v1787241295/467881255_1097691285314065_4431163883248903213_n_bca5qz.jpg" alt="Photo of Saad, second portrait">
+      <div class="photo-tag">Portrait 01 / 02</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <span class="tag">Results</span>
+      <h2>Academic record</h2>
+    </div>
+    <div class="results">
+      <div class="result-cell">
+        <div class="exam">SSC Result</div>
+        <div class="grade">5.00 <small>GPA · A+</small></div>
+      </div>
+      <div class="result-cell">
+        <div class="exam">HSC Result</div>
+        <div class="grade">5.00 <small>GPA · A+</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <span class="tag">Education</span>
+      <h2>Institutions</h2>
+    </div>
+    <div class="edu-row">
+      <div class="stage">School</div>
+      <div>
+        <div class="school"><a href="https://www.facebook.com/ShaheedRamizUddinCantonmentSchool" target="_blank" rel="noopener">Shaheed Bir Bikrom Ramiz Uddin Cantonment School</a></div>
+      </div>
+    </div>
+    <div class="edu-row">
+      <div class="stage">College</div>
+      <div>
+        <div class="school">Duaripara Government College</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <span class="tag">Watch</span>
+      <h2>Featured video</h2>
+    </div>
+    <div class="video-frame">
+      <iframe src="https://www.youtube.com/embed/Dlz3Ro4bjwQ" title="Saad — featured video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div class="video-caption">Also visit the channel directly → <a href="https://youtu.be/D6Mz77qyCro" target="_blank" rel="noopener">youtu.be/D6Mz77qyCro</a></div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <span class="tag">Contact</span>
+      <h2>Directory</h2>
+    </div>
+    <div class="directory">
+      <a class="dir-item" href="https://www.facebook.com/mdsanjide.saad" target="_blank" rel="noopener">
+        <span class="plat">Facebook</span>
+        <span class="handle">mdsanjide.saad</span>
+      </a>
+      <a class="dir-item" href="https://www.instagram.com/saad_the_entity/" target="_blank" rel="noopener">
+        <span class="plat">Instagram</span>
+        <span class="handle">@saad_the_entity</span>
+      </a>
+      <a class="dir-item" href="https://t.me/BecomeRude" target="_blank" rel="noopener">
+        <span class="plat">Telegram</span>
+        <span class="handle">@BecomeRude</span>
+      </a>
+      <a class="dir-item" href="https://wa.me/8801868127087" target="_blank" rel="noopener">
+        <span class="plat">WhatsApp</span>
+        <span class="handle">+880 1868‑127087</span>
+      </a>
+      <a class="dir-item" href="https://youtu.be/D6Mz77qyCro" target="_blank" rel="noopener">
+        <span class="plat">YouTube</span>
+        <span class="handle">Channel</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="foot">
+    <span>Compiled 2026</span>
+    <span>Status: Preparing for Medical Admission</span>
+  </div>
+
+</div>
+
+</body>
+</html>
